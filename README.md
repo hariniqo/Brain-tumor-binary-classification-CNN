@@ -1,106 +1,64 @@
-
 # 🧠 Brain Tumor Binary Classification Using CNN
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10+-blue?logo=python" />
-  <img src="https://img.shields.io/badge/TensorFlow-Deep_Learning-orange?logo=tensorflow" />
-  <img src="https://img.shields.io/badge/Keras-CNN-red?logo=keras" />
-  <img src="https://img.shields.io/badge/Status-Completed-success" />
-  <img src="https://img.shields.io/badge/License-MIT-green" />
+  ![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
+  ![TensorFlow](https://img.shields.io/badge/TensorFlow-CNN-orange?logo=tensorflow)
+  ![Keras](https://img.shields.io/badge/Keras-Deep_Learning-red?logo=keras)
+  ![License](https://img.shields.io/badge/License-MIT-green)
 </p>
 
-## 📌 Project Overview
+## 📌 Overview
 
-This project implements a **Convolutional Neural Network (CNN)** using TensorFlow and Keras to classify brain MRI images into two categories:
+A deep learning project that uses a **Convolutional Neural Network (CNN)** with TensorFlow and Keras to classify brain MRI images into two categories:
 
-- 🔴 **Yes Tumor** — MRI image containing a brain tumor.
-- 🟢 **No Tumor** — MRI image without a brain tumor.
-
-The model learns visual patterns from MRI images and performs binary classification using deep learning.
-
----
+- 🔴 **Yes Tumor** – MRI image containing a tumor.
+- 🟢 **No Tumor** – MRI image without a tumor.
 
 ## 🎯 Objectives
 
-- Develop a CNN model for brain MRI image classification.
+- Classify brain MRI images into two categories.
 - Perform image preprocessing and normalization.
-- Train a deep learning model using labeled MRI images.
-- Evaluate model performance using training and validation accuracy.
-- Predict tumor presence from unseen MRI images.
-- Save the trained model for future inference.
-
----
+- Develop and train a CNN model.
+- Evaluate training and validation performance.
+- Predict tumor presence from MRI images.
 
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Python | Programming language |
-| TensorFlow | Deep learning framework |
-| Keras | CNN model development |
-| NumPy | Numerical computations |
+| Python | Programming |
+| TensorFlow & Keras | Deep learning |
+| NumPy | Numerical operations |
 | Matplotlib | Visualization |
-| Jupyter Notebook | Model development and experimentation |
-
----
+| Jupyter Notebook | Development |
 
 ## 🧠 CNN Architecture
 
-The model uses a sequential CNN architecture.
-
 ```mermaid
 flowchart TD
-    A["MRI Image<br/>224 × 224 × 3"] --> B["Conv2D<br/>32 Filters · ReLU"]
-    B --> C["MaxPooling2D"]
-    C --> D["Conv2D<br/>64 Filters · ReLU"]
-    D --> E["MaxPooling2D"]
-    E --> F["Conv2D<br/>128 Filters · ReLU"]
-    F --> G["MaxPooling2D"]
+    A["MRI Image<br/>224 × 224 × 3"] --> B["Conv2D · 32 Filters"]
+    B --> C["MaxPooling · 2 × 2"]
+    C --> D["Conv2D · 64 Filters"]
+    D --> E["MaxPooling · 2 × 2"]
+    E --> F["Conv2D · 128 Filters"]
+    F --> G["MaxPooling · 2 × 2"]
     G --> H["Flatten"]
-    H --> I["Dense Layer<br/>128 Neurons · ReLU"]
-    I --> J["Output Layer<br/>1 Neuron · Sigmoid"]
-    J --> K["Binary Classification"]
+    H --> I["Dense · 128 · ReLU"]
+    I --> J["Sigmoid · 1 Output"]
+    J --> K["Tumor / No Tumor"]
 ```
-
-### Model Configuration
-
-| Layer | Configuration |
-|---|---|
-| Input | 224 × 224 × 3 |
-| Conv2D – 1 | 32 filters, 3 × 3, ReLU |
-| MaxPooling2D – 1 | 2 × 2 |
-| Conv2D – 2 | 64 filters, 3 × 3, ReLU |
-| MaxPooling2D – 2 | 2 × 2 |
-| Conv2D – 3 | 128 filters, 3 × 3, ReLU |
-| MaxPooling2D – 3 | 2 × 2 |
-| Flatten | Feature extraction |
-| Dense | 128 neurons, ReLU |
-| Output | 1 neuron, Sigmoid |
-
----
 
 ## 📂 Dataset
 
-The dataset contains brain MRI images divided into two classes:
-
-| Class | Description |
-|---|---|
-| 🔴 Yes Tumor | MRI images with tumor |
-| 🟢 No Tumor | MRI images without tumor |
-
-### Dataset Distribution
-
-| Dataset | Images | Percentage |
+| Dataset | Images | Split |
 |---|---:|---:|
 | Training | 2,400 | 80% |
 | Validation | 600 | 20% |
 | **Total** | **3,000** | **100%** |
 
----
+**Classes:** Yes Tumor and No Tumor.
 
-## ⚙️ Model Training
-
-### Training Parameters
+## ⚙️ Training Configuration
 
 | Parameter | Value |
 |---|---|
@@ -109,26 +67,10 @@ The dataset contains brain MRI images divided into two classes:
 | Epochs | 10 |
 | Optimizer | Adam |
 | Loss Function | Binary Crossentropy |
-| Evaluation Metric | Accuracy |
-| Activation Function | ReLU |
+| Metric | Accuracy |
 | Output Activation | Sigmoid |
 
-### Training Workflow
-
-1. Load the MRI image dataset.
-2. Resize images to 224 × 224 pixels.
-3. Prepare training and validation datasets.
-4. Build the CNN architecture.
-5. Compile the model.
-6. Train for 10 epochs.
-7. Evaluate validation performance.
-8. Save the trained model.
-
----
-
 ## 📊 Model Performance
-
-The notebook reported the following results:
 
 | Metric | Result |
 |---|---:|
@@ -136,129 +78,79 @@ The notebook reported the following results:
 | Validation Accuracy | 99.67% |
 | Epochs | 10 |
 
-> ⚠️ These are notebook-reported results. High validation accuracy does not necessarily indicate clinical reliability. Further evaluation on independent datasets is required.
-
----
+*Results are reported by the notebook. Independent testing is required to assess generalization.*
 
 ## 🔍 Prediction
 
-The trained CNN accepts a brain MRI image and predicts one of the following classes:
+The model predicts one of two classes:
 
-- 🔴 **Yes Tumor**
-- 🟢 **No Tumor**
+- 🔴 Yes Tumor
+- 🟢 No Tumor
 
-The sigmoid output represents the model's predicted probability for the positive class.
+The sigmoid output represents the predicted probability for the positive class.
 
----
+## 💾 Saved Model
 
-## 💾 Model Saving
+**Model filename:** `BrainTumor_12.h5`
 
-The trained model is saved in HDF5 format:
-
-```text
-BrainTumor_12.h5
-```
-
-This saved model can be loaded later for inference without retraining.
-
----
+The trained model can be loaded for future inference without retraining.
 
 ## 📁 Repository Structure
 
 ```text
 Brain-tumor-binary-classification-CNN/
 │
-├── Day1.ipynb
-├── README.md
-├── LICENSE
-├── requirements.txt
-├── .gitignore
-│
-├── models/
-│   └── BrainTumor_12.h5
-│
-└── results/
-    ├── training_accuracy.png
-    ├── validation_accuracy.png
-    └── prediction_results.png
+├── brain-tumor-classification-cnn.ipynb
+└── README.md
 ```
-
----
 
 ## 🚀 Installation & Usage
 
-### 1. Clone the Repository
+**1. Clone the repository**
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/Brain-tumor-binary-classification-CNN.git
+git clone https://github.com/hariniqo/Brain-tumor-binary-classification-CNN.git
 ```
 
-### 2. Navigate to the Project
+**2. Navigate to the project**
 
 ```bash
 cd Brain-tumor-binary-classification-CNN
 ```
 
-### 3. Install Dependencies
+**3. Install dependencies**
 
 ```bash
-pip install -r requirements.txt
+pip install tensorflow numpy matplotlib jupyter
 ```
 
-### 4. Run the Notebook
+**4. Open the notebook**
 
 ```bash
-jupyter notebook Day1.ipynb
+jupyter notebook brain-tumor-classification-cnn.ipynb
 ```
 
-Run the notebook cells sequentially to train, evaluate, and test the model.
-
----
-
-## 📦 Requirements
-
-```text
-tensorflow
-numpy
-matplotlib
-jupyter
-```
-
----
+Run the notebook cells sequentially. Configure the dataset and model paths according to your environment.
 
 ## 🔮 Future Improvements
 
-- Add a confusion matrix.
-- Evaluate precision, recall, F1-score, and ROC-AUC.
+- Add a confusion matrix and classification report.
+- Evaluate precision, recall, F1-score and ROC-AUC.
 - Test on independent MRI datasets.
 - Implement data augmentation.
-- Add Grad-CAM visualization for model explainability.
-- Develop a web interface for MRI image prediction.
-- Improve generalization and reduce overfitting.
-- Explore transfer learning using pretrained models.
-
----
+- Add Grad-CAM visualization.
+- Develop a web-based prediction interface.
 
 ## ⚠️ Disclaimer
 
-This project is developed for **educational and research purposes only**.
-
-It is not a medical diagnostic system and must not be used as a substitute for professional medical evaluation, radiological interpretation, or clinical diagnosis.
-
----
+This project is developed for educational and research purposes only. It is not a medical diagnostic system and cannot replace professional medical evaluation.
 
 ## 📜 License
 
-This project is licensed under the **MIT License**.
-
-You are free to use, modify, distribute, and contribute to this project in accordance with the MIT License.
-
----
+Licensed under the **MIT License**.
 
 ## 👩‍💻 Author
 
 **Harini R**
 
----
-
-⭐ If you find this project useful, consider giving the repository a star!
+⭐ If you find this project useful, consider giving it a star!
