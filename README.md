@@ -14,6 +14,8 @@ A deep learning project that uses a **Convolutional Neural Network (CNN)** with 
 
 - 🔴 **Yes Tumor** – MRI image containing a tumor.
 - 🟢 **No Tumor** – MRI image without a tumor.
+  
+**Kaggle Dataset:** [Brain Tumor Binary Classification CNN](https://www.kaggle.com/datasets/harini0712/brain-tumor-binary-classification-cnn)
 
 ## 🎯 Objectives
 
