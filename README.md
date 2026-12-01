@@ -1,10 +1,11 @@
 # 🧠 Brain Tumor Binary Classification Using CNN
 
+
 <p align="center">
-  ![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
-  ![TensorFlow](https://img.shields.io/badge/TensorFlow-CNN-orange?logo=tensorflow)
-  ![Keras](https://img.shields.io/badge/Keras-Deep_Learning-red?logo=keras)
-  ![License](https://img.shields.io/badge/License-MIT-green)
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white&style=flat" />
+  <img src="https://img.shields.io/badge/TensorFlow-CNN-orange?logo=tensorflow&logoColor=white&style=flat" />
+  <img src="https://img.shields.io/badge/Keras-Deep_Learning-red?logo=keras&logoColor=white&style=flat" />
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat" />
 </p>
 
 ## 📌 Overview
